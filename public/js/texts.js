@@ -1,0 +1,160 @@
+// ALL the texts of the site, in Italian, in one place. Edit freely.
+// (The riddles and the secret words are NOT here: they are on the server,
+//  in content/days.js.)
+
+export const T = {
+  siteTitle: 'Calendario dell\'Avvento',
+  subtitle: 'per Ludovica e Rebecca',
+  intro: 'Ventiquattro porte, ventiquattro sfide, ventiquattro sorprese. Indovinelli da Hogwarts e dal MacLaren\'s, minigiochi e magia: il Natale quest\'anno si conquista un giorno alla volta!',
+
+  rulesTitle: 'Come funziona',
+  rules: [
+    { icon: 'gift', title: 'Una porta al giorno', text: 'Dal 1° al 24 dicembre, ogni mattina si accende una nuova porticina sul tuo calendario.' },
+    { icon: 'moon', title: 'Niente sbirciatine', text: 'Ogni porta si apre solo nel suo giorno, a mezzanotte in punto. Cambiare la data del telefono non serve: il calendario guarda l\'orologio di Babbo Natale!' },
+    { icon: 'stocking', title: 'Ti sei persa un giorno?', text: 'Niente panico: le porte dei giorni passati restano aperte e puoi recuperarle quando vuoi.' },
+    { icon: 'star', title: 'Indovinello o minigioco', text: 'Dietro ogni porta c\'è un indovinello da risolvere o un minigioco da vincere. Se sbagli, riprova: arrivano anche gli aiutini!' },
+    { icon: 'bell', title: 'La parola segreta', text: 'Quando vinci, appare la parola segreta del giorno. Resta salvata nel tuo calendario, così non la perdi.' },
+    { icon: 'heart', title: 'Il regalo', text: 'Di\' la parola segreta a Susanna e riceverai il regalo del giorno. Niente parola, niente regalo!' },
+    { icon: 'lantern', title: 'La tua pagina segreta', text: 'Ognuna ha la sua pagina privata, protetta da una password. Niente spionaggio tra sorelle di Natale!' },
+  ],
+
+  chooseTitle: 'Chi sei?',
+  chooseHint: 'Tocca il tuo nome qui sotto per entrare nel tuo calendario.',
+  enterAs: (name) => `Sono ${name}`,
+  openMine: 'Apri il mio calendario',
+  adminLink: 'Area riservata',
+
+  loginTitle: (name) => `Ciao ${name}!`,
+  loginText: 'Scrivi la tua parola d\'ordine per aprire il calendario.',
+  passwordLabel: 'Parola d\'ordine',
+  loginButton: 'Entra',
+  loginWrong: 'Mmm, non è questa. Riprova!',
+  loginTooMany: 'Troppi tentativi! Prendi una cioccolata calda e riprova tra qualche minuto.',
+  back: 'Indietro',
+  logout: 'Esci',
+
+  calendarTitle: (name) => `Il calendario di ${name}`,
+  todayIs: (d) => `Oggi è ${d}`,
+  beforeStart: 'Il calendario si apre il 1° dicembre. Ancora un po\' di pazienza!',
+  afterEnd: 'L\'Avvento è finito: buon Natale! Puoi ancora recuperare le porte che ti mancano.',
+  openToday: 'Apri la porta di oggi',
+  todayDone: 'Porta di oggi risolta! A domani',
+  doorLabel: (n, state) => `Porta ${n}: ${({ locked: 'chiusa', today: 'di oggi, aperta', missed: 'da recuperare', missedClosed: 'persa', unlocked: 'aperta', solved: 'risolta' })[state]}`,
+  stateToday: 'Oggi',
+  stateMissed: 'Recupera',
+  myWords: 'Le mie parole segrete',
+  myWordsEmpty: 'Qui compariranno le parole segrete che troverai.',
+  lockedToast: (n) => `La porta ${n} si apre il ${n} dicembre. Niente sbirciatine!`,
+  missedClosedToast: 'Questa porta è rimasta chiusa. Chiedi a Susanna!',
+  progress: (n, tot) => `${n} su ${tot} porte aperte`,
+
+  dayTitle: (n) => `Porta ${n}`,
+  riddle: 'Indovinello',
+  minigame: 'Minigioco',
+  answerLabel: 'La tua risposta',
+  answerPlaceholder: 'Scrivi qui…',
+  answerButton: 'Rispondi',
+  wrong: ['Non è questa… riprova!', 'Quasi! O forse no. Ancora!', 'Acqua! Prova di nuovo.', 'Nope! Ma non arrenderti.'],
+  hintButton: 'Aiutino',
+  hintTitle: (i) => `Aiutino ${i}`,
+  noMoreHints: 'Gli aiutini sono finiti: chiedi a Susanna!',
+  nextHintAfter: (n) => `Un altro aiutino dopo ${n} ${n === 1 ? 'tentativo' : 'tentativi'}.`,
+  backToCalendar: 'Torna al calendario',
+  alreadySolved: 'Hai già risolto questa porta!',
+  locked: 'Questa porta non si è ancora aperta.',
+  networkError: 'Ops, problema di connessione. Riprova tra un attimo.',
+
+  revealTitle: 'Bravissima!',
+  revealText: 'La parola segreta di oggi è:',
+  revealTell: 'Dilla a Susanna per ricevere il regalo del giorno!',
+  wordOfDay: 'Parola segreta',
+
+  // minigame frame
+  start: 'Inizia!',
+  retry: 'Riprova',
+  lost: 'Peccato!',
+  timeUp: 'Tempo scaduto!',
+  lostLives: 'Troppi errori!',
+  easyOn: 'Modalità facile attivata: ce la puoi fare!',
+  tooFast: 'Wow, che velocità! Un attimo che controllo…',
+  step: (i, n) => `Prova ${i} di ${n}`,
+  stepDone: 'Ottimo! Ora la prossima prova…',
+  next: 'Avanti',
+  time: 'Tempo',
+  soundOn: 'Suono attivo',
+  soundOff: 'Suono spento',
+
+  games: {
+    memory: { name: 'Memory di Natale', rules: 'Gira le carte due alla volta e trova tutte le coppie uguali prima che finisca il tempo.' },
+    slide: { name: 'Puzzle scorrevole', rules: 'Tocca un tassello vicino allo spazio vuoto per farlo scorrere. Rimetti in ordine l\'immagine!' },
+    catch: { name: 'Acchiappa i regali', rules: 'Trascina la slitta con il dito e prendi i regali che cadono. Attenta al carbone: ti fa perdere un regalo!' },
+    wordsearch: { name: 'Cerca le parole', rules: 'Trova le parole nascoste nella griglia: trascina il dito dalla prima all\'ultima lettera (oppure tocca la prima e poi l\'ultima). Le parole vanno in orizzontale, verticale o diagonale.' },
+    anagram: { name: 'Anagrammi', rules: 'Le lettere sono in disordine! Toccale nell\'ordine giusto per ricomporre la parola di Natale.' },
+    spot: { name: 'Trova le differenze', rules: 'Le due immagini hanno 5 differenze. Toccale sull\'immagine di sotto! Attenta a non toccare a caso.' },
+    maze: { name: 'Labirinto', rules: 'Porta la renna fino al regalo. Scorri il dito sul labirinto (o usa le frecce) per muoverti.' },
+    dots: { name: 'Unisci i puntini', rules: 'Tocca i puntini in ordine, dall\'1 in poi, e scopri il disegno segreto.' },
+    quiz: { name: 'Quiz', rules: 'Rispondi alle domande. Ne devi indovinare abbastanza per vincere!' },
+    simon: { name: 'Le palline luminose', rules: 'Guarda quali palline si accendono e poi toccale nello stesso ordine. Ogni turno la sequenza si allunga!' },
+    jigsaw: { name: 'Puzzle', rules: 'Tocca due tasselli per scambiarli di posto. Ricomponi l\'immagine!' },
+    finale: { name: 'Il Gran Finale', rules: 'L\'ultima porta è speciale: tre prove di fila! Vincile tutte per scoprire l\'ultima parola segreta.' },
+  },
+  quizNeed: (n, tot) => `Servono ${n} risposte giuste su ${tot}.`,
+  quizScore: (ok, tot) => `Hai indovinato ${ok} su ${tot}.`,
+  wordsFound: (f, t) => `Trovate ${f} di ${t}`,
+  diffsFound: (f) => `Differenze: ${f} di 5`,
+  lives: 'Vite',
+  caught: 'Regali',
+  simonWatch: 'Guarda bene…',
+  simonYou: 'Tocca a te!',
+  simonRound: (r, n) => `Turno ${r} di ${n}`,
+  moves: 'Mosse',
+  shuffle: 'Mescola',
+  check: 'Controlla',
+  clear: 'Cancella',
+  anagramWord: (i, n) => `Parola ${i} di ${n}`,
+
+  admin: {
+    title: 'Area riservata',
+    password: 'Password admin',
+    enter: 'Entra',
+    serverDate: 'Data del server (Roma)',
+    real: 'Progressi reali',
+    test: 'Progressi di test',
+    solvedAt: 'Risolto',
+    attempts: 'Tentativi',
+    unlock: 'Sblocca',
+    lock: 'Blocca',
+    reset: 'Reset',
+    solve: 'Segna risolto',
+    testMode: 'Modalità test',
+    testHelp: 'Prova il calendario come una delle due, in una data a scelta. I progressi di test sono separati da quelli veri.',
+    asUser: 'Come',
+    simDate: 'Data simulata',
+    saveTest: 'Salva i progressi di test',
+    allOpen: 'Apri tutte le porte',
+    openPreview: 'Apri anteprima',
+    resetTest: 'Cancella i progressi di test',
+    resetAll: 'RESET TOTALE (anche i progressi veri)',
+    resetConfirm: 'Scrivi RESET per confermare',
+    export: 'Scarica backup (JSON)',
+    import: 'Ripristina backup',
+    testBanner: (name, date) => `TEST · ${name} · ${date}`,
+    exitTest: 'Esci dal test',
+    done: 'Fatto!',
+  },
+};
+
+// Personal touch: color accent and decoration for each user (not secret).
+export const USER_STYLE = {
+  ludovica: { name: 'Ludovica', accent: '#ff6b8b', accent2: '#ffb3c1', icon: 'heart' },
+  rebecca: { name: 'Rebecca', accent: '#4fd1c5', accent2: '#b2f5ea', icon: 'snowflake' },
+};
+
+export const WEEKDAYS = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+export const MONTHS = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+
+export function formatDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  return `${WEEKDAYS[wd]} ${d} ${MONTHS[m - 1]}`;
+}

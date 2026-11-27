@@ -1,0 +1,23 @@
+# OPTIONAL: only needed if you deploy from the command line with wrangler.
+# With the Cloudflare dashboard + GitHub (recommended, see README) you do NOT need this file.
+# To use it: rename it to wrangler.toml and fill in the KV id.
+# Cloudflare Pages configuration.
+# The static site is in ./public, the server code (Pages Functions) is in ./functions.
+name = "calendario-avvento"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+# The KV namespace that stores progress. Create it once (see README, step 3) and
+# paste its id here. The binding name ADVENT_KV must stay the same.
+[[kv_namespaces]]
+binding = "ADVENT_KV"
+id = "PASTE_YOUR_KV_NAMESPACE_ID_HERE"
+
+[vars]
+# Year of the advent (doors open 1-24 December of this year, Europe/Rome time).
+ADVENT_YEAR = "2026"
+# "true": a missed door stays open afterwards. "false": a missed door closes.
+ALLOW_MISSED_DAYS = "true"
+
+# SECRETS (never write them here!). Set them in the Cloudflare dashboard:
+#   PASSWORD_LUDOVICA, PASSWORD_REBECCA, ADMIN_PASSWORD, SESSION_SECRET

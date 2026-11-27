@@ -1,0 +1,5 @@
+# Copy this file to .dev.vars for local development (it is git-ignored).
+PASSWORD_LUDOVICA=password-di-prova-ludovica
+PASSWORD_REBECCA=password-di-prova-rebecca
+ADMIN_PASSWORD=cambiami-admin
+SESSION_SECRET=una-stringa-lunga-e-casuale-di-almeno-32-caratteri
