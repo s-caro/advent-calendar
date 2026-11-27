@@ -5,9 +5,8 @@
 //  before a door opens, and the secret WORD is only sent after a win).
 //  Edit it freely, then run `npm test` and `npm run table`.
 //
-//  Every door is a MINIGAME, themed on Christmas and on How I Met Your
-//  Mother. For Ludovica the HIMYM content only uses SEASONS 1-6 (no
-//  spoilers). Rebecca's content also stays within seasons 1-6.
+//  Every door is a MINIGAME, themed on Christmas, Harry Potter and How I
+//  Met Your Mother. HIMYM content only uses SEASONS 1-6 (no spoilers).
 //
 //  Fields of a day:
 //    type: 'game', game: one of memory | slide | catch | wordsearch | anagram |
@@ -45,12 +44,12 @@ export const DAYS = {
     g(3, 'catch', 'Acchiappa i regali', { target: 12, duration: 45, speed: 0.9 }, { target: 8, speed: 0.75 }, 'Renna Sbadata'),
     g(4, 'anagram', 'Il gruppo in disordine', { words: ['ROBIN', 'LILY', 'BARNEY'] }, { revealFirst: true }, 'Calzino Magico'),
     g(5, 'dots', 'Unisci i puntini', { shape: 'tree', timeLimit: 60 }, { timeLimit: 150 }, 'Brindisi Leggendario'),
-    g(6, 'hangman', 'L\'impiccato di neve', {
+    g(6, 'hangman', 'L\'impiccato del MacLaren\'s', {
       lives: 6,
       words: [{ w: 'MACLARENS', h: 'Il pub sotto casa di Ted' }, { w: 'LEGGENDARIO', h: 'Barney: "Leggen... aspetta..."' }],
     }, { lives: 9, revealVowels: true }, 'Pinguino Elegante'),
     g(7, 'simon', 'Le palline luminose', { length: 5 }, { length: 4 }, 'Lucciola Dorata'),
-    g(8, 'wordsearch', 'Parole di Natale', { size: 8, words: ['STELLA', 'NEVE', 'DONO', 'RENNA', 'SLITTA', 'ELFO'], timeLimit: 180 },
+    g(8, 'wordsearch', 'Parole di Hogwarts', { size: 8, words: ['HARRY', 'HERMIONE', 'RON', 'GUFO', 'SCOPA', 'MAGO'], timeLimit: 180 },
       { timeLimit: 300, showFirst: true }, 'Campanella Allegra'),
     g(9, 'memory', 'Memory al MacLaren\'s', { set: 'himym', pairs: 6, timeLimit: 100 }, { set: 'himym', pairs: 4, timeLimit: 160 }, 'Gnomo Curioso'),
     g(10, 'maze', 'Il labirinto di ghiaccio', { size: 7, timeLimit: 90 }, { size: 5, timeLimit: 150 }, 'Zucchero Filato'),
@@ -67,14 +66,24 @@ export const DAYS = {
     }, { need: 3 }, 'Slitta Turbo'),
     g(12, 'spot', 'Trova le 5 differenze', { scene: 'casetta', lives: 5, timeLimit: 120 }, { lives: 99, timeLimit: 240, bigTargets: true }, 'Abete Danzante'),
     g(13, 'slide', 'Il puzzle scorrevole', { size: 3, shuffle: 40, image: 'village', timeLimit: 240 }, { shuffle: 15, timeLimit: 400 }, 'Mandarino Felice'),
-    g(14, 'hangman', 'L\'impiccato di Natale', {
+    g(14, 'hangman', 'L\'impiccato di Hogwarts', {
       lives: 6,
-      words: [{ w: 'PANETTONE', h: 'Dolce milanese con uvetta e canditi' }, { w: 'CALZA', h: 'Vuota la sera, piena al mattino' }, { w: 'PUPAZZO DI NEVE', h: 'Ha il naso di carota' }],
+      words: [{ w: 'HOGWARTS', h: 'La scuola di magia' }, { w: 'BOCCINO', h: 'La pallina d\'oro del Quidditch' }, { w: 'CAPPELLO PARLANTE', h: 'Ti smista nella tua Casa' }],
     }, { lives: 9, revealVowels: true }, 'Stella Golosa'),
     g(15, 'wordsearch', 'Cerca il gruppo', { size: 8, words: ['BARNEY', 'ROBIN', 'LILY', 'MARSHALL', 'TED', 'PUB'], timeLimit: 180 },
       { timeLimit: 300, showFirst: true }, 'Pigiama Volante'),
-    g(16, 'catch', 'Pioggia di regali', { target: 18, duration: 50, speed: 1.1 }, { target: 11, speed: 0.85 }, 'Torrone Croccante'),
-    g(17, 'anagram', 'Lettere di Natale', { words: ['CAMINO', 'PANDORO', 'SLITTA'] }, { revealFirst: true }, 'Folletto Distratto'),
+    g(16, 'quiz', 'Quiz di Hogwarts', {
+      need: 4,
+      questions: [
+        q('Come si chiama la scuola di magia di Harry?', ['Hogwarts', 'Beauxbatons', 'Durmstrang']),
+        q('Chi è il migliore amico di Harry, con i capelli rossi?', ['Ron', 'Neville', 'Draco']),
+        q('Come si chiamano le persone senza poteri magici?', ['Babbani', 'Elfi', 'Goblin']),
+        q('Che forma ha il Patronus di Harry?', ['Un cervo', 'Un lupo', 'Un gatto']),
+        q('In quale Casa finisce Draco Malfoy?', ['Serpeverde', 'Corvonero', 'Tassorosso']),
+        q('Quale incantesimo accende la punta della bacchetta?', ['Lumos', 'Accio', 'Expelliarmus']),
+      ],
+    }, { need: 3 }, 'Torrone Croccante'),
+    g(17, 'anagram', 'Anagrammi magici', { words: ['BACCHETTA', 'DOBBY', 'NATALE'] }, { revealFirst: true }, 'Folletto Distratto'),
     g(18, 'jigsaw', 'Il puzzle dell\'albero', { size: 4, image: 'tree', timeLimit: 240 }, { size: 3, timeLimit: 300 }, 'Lanterna Magica'),
     g(19, 'quiz', 'Quiz da esperta', {
       need: 5,
@@ -88,7 +97,7 @@ export const DAYS = {
         q('Che macchina guida Marshall per anni?', ['Una Fiero', 'Una Ferrari', 'Un furgone']),
       ],
     }, { need: 4 }, 'Marzapane'),
-    g(20, 'simon', 'Palline velocissime', { length: 7 }, { length: 5 }, 'Orsetto Polare'),
+    g(20, 'memory', 'Memory di Hogwarts', { set: 'hp', pairs: 7, timeLimit: 110 }, { set: 'hp', pairs: 5, timeLimit: 170 }, 'Orsetto Polare'),
     g(21, 'maze', 'Il labirinto gigante', { size: 9, timeLimit: 120 }, { size: 6, timeLimit: 180 }, 'Cannella Frizzante'),
     g(22, 'memory', 'Memory difficile', { set: 'mixed', pairs: 8, timeLimit: 120 }, { set: 'mixed', pairs: 6, timeLimit: 180 }, 'Pupazzo Ridente'),
     g(23, 'hangman', 'L\'impiccato da esperta', {
@@ -102,6 +111,7 @@ export const DAYS = {
           q('Dove si siede sempre il gruppo al MacLaren\'s?', ['Nel solito séparé', 'Al bancone', 'Fuori in strada']),
           q('Di che colore è il corno francese di Robin?', ['Blu', 'Rosso', 'Dorato']),
           q('Chi porta il carbone ai bambini cattivi?', ['La Befana', 'Babbo Natale', 'Gli elfi']),
+          q('Cosa regala la signora Weasley a Harry ogni Natale?', ['Un maglione fatto a mano', 'Una scopa', 'Un gufo']),
         ] }, easy: { need: 2 } },
         { game: 'catch', params: { target: 10, duration: 40, speed: 1 }, easy: { target: 7, speed: 0.8 } },
         { game: 'dots', params: { shape: 'heart', timeLimit: 60 }, easy: { timeLimit: 150 } },
@@ -126,9 +136,9 @@ export const DAYS = {
       ],
     }, { need: 2 }, 'Pandoro Saltellante'),
     g(4, 'memory', 'Coppie di Natale', { pairs: 6, timeLimit: 90 }, { pairs: 4, timeLimit: 150 }, 'Vischio Birichino'),
-    g(5, 'hangman', 'L\'impiccato di Natale', {
+    g(5, 'hangman', 'L\'impiccato di Hogwarts', {
       lives: 6,
-      words: [{ w: 'VISCHIO', h: 'Sotto di lui ci si bacia' }, { w: 'STELLA COMETA', h: 'Ha guidato i Re Magi' }],
+      words: [{ w: 'GRIFONDORO', h: 'La Casa del leone' }, { w: 'EDVIGE', h: 'La civetta bianca di Harry' }],
     }, { lives: 9, revealVowels: true }, 'Gufo Natalizio'),
     g(6, 'anagram', 'Il gruppo in disordine', { words: ['MARSHALL', 'CANADA', 'GIACCA'] }, { revealFirst: true }, 'Muffola Morbida'),
     g(7, 'maze', 'Il labirinto di ghiaccio', { size: 6, timeLimit: 90 }, { size: 5, timeLimit: 150 }, 'Candela Canterina'),
@@ -153,11 +163,21 @@ export const DAYS = {
       lives: 6,
       words: [{ w: 'SUIT UP', h: 'Il grido di battaglia di Barney' }, { w: 'LILYPAD', h: 'Il soprannome di Lily' }],
     }, { lives: 9, revealVowels: true }, 'Cappello Matto'),
-    g(15, 'catch', 'Pioggia di regali', { target: 18, duration: 50, speed: 1.1 }, { target: 11, speed: 0.85 }, 'Elfo Canterino'),
-    g(16, 'wordsearch', 'Parole di Natale', { size: 9, words: ['PANDORO', 'VISCHIO', 'CAMINO', 'BABBO', 'CANDELA', 'PIGNA'], timeLimit: 180 },
+    g(15, 'quiz', 'Quiz di Hogwarts', {
+      need: 4,
+      questions: [
+        q('Come si chiama la civetta bianca di Harry?', ['Edvige', 'Errol', 'Fanny']),
+        q('Chi è il preside di Hogwarts?', ['Silente', 'Piton', 'Hagrid']),
+        q('Come si chiama lo sport che si gioca sulle scope?', ['Quidditch', 'Quodpot', 'Gobbiglie']),
+        q('Quale Casa ha come simbolo un serpente?', ['Serpeverde', 'Tassorosso', 'Corvonero']),
+        q('Quale elfo domestico viene liberato con un calzino?', ['Dobby', 'Kreacher', 'Winky']),
+        q('Da quale binario parte l\'Espresso per Hogwarts?', ['9 e 3/4', '7 e 1/2', '10']),
+      ],
+    }, { need: 3 }, 'Elfo Canterino'),
+    g(16, 'wordsearch', 'Parole di Hogwarts', { size: 9, words: ['SILENTE', 'HAGRID', 'PITON', 'DOBBY', 'GUFO', 'MAGIA'], timeLimit: 180 },
       { timeLimit: 300, showFirst: true }, 'Castagna Allegra'),
     g(17, 'slide', 'Il puzzle scorrevole', { size: 3, shuffle: 40, image: 'tree', timeLimit: 240 }, { shuffle: 15, timeLimit: 400 }, 'Volpe Artica'),
-    g(18, 'anagram', 'Lettere di Natale', { words: ['GHIRLANDA', 'PRESEPE', 'TORRONE'] }, { revealFirst: true }, 'Nocciola Magica'),
+    g(18, 'anagram', 'Anagrammi magici', { words: ['BOCCINO', 'PATRONUS', 'PRESEPE'] }, { revealFirst: true }, 'Nocciola Magica'),
     g(19, 'quiz', 'Quiz da esperta', {
       need: 5,
       questions: [
@@ -170,7 +190,7 @@ export const DAYS = {
         q('Che animali ama Robin?', ['I cani', 'I gatti', 'I cavalli']),
       ],
     }, { need: 4 }, 'Sciarpa Infinita'),
-    g(20, 'simon', 'Palline velocissime', { length: 7 }, { length: 5 }, 'Aurora Boreale'),
+    g(20, 'memory', 'Memory di Hogwarts', { set: 'hp', pairs: 7, timeLimit: 110 }, { set: 'hp', pairs: 5, timeLimit: 170 }, 'Aurora Boreale'),
     g(21, 'maze', 'Il labirinto gigante', { size: 9, timeLimit: 120 }, { size: 6, timeLimit: 180 }, 'Mirtillo Ribelle'),
     g(22, 'memory', 'Memory difficile', { set: 'mixed', pairs: 8, timeLimit: 120 }, { set: 'mixed', pairs: 6, timeLimit: 180 }, 'Trenino Notturno'),
     g(23, 'hangman', 'L\'impiccato da esperta', {
@@ -179,7 +199,7 @@ export const DAYS = {
     }, { lives: 8, revealVowels: true }, 'Orologio di Cioccolato'),
     g(24, 'finale', 'Il Gran Finale!', {
       steps: [
-        { game: 'memory', params: { set: 'himym', pairs: 5, timeLimit: 90 }, easy: { set: 'himym', pairs: 4, timeLimit: 150 } },
+        { game: 'memory', params: { set: 'mixed', pairs: 6, timeLimit: 100 }, easy: { set: 'mixed', pairs: 4, timeLimit: 150 } },
         { game: 'simon', params: { length: 5 }, easy: { length: 4 } },
         { game: 'anagram', params: { words: ['NATALE'] }, easy: { revealFirst: true } },
       ],

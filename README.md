@@ -1,6 +1,6 @@
 # Calendario dell'Avvento 🎄 (Ludovica & Rebecca)
 
-A mobile-first online advent calendar, built for **Safari on iPhone**. Every day from 1 to 24 December a door opens. Behind each door there is a **minigame** themed on Christmas and *How I Met Your Mother* (seasons 1-6 only, no spoilers). Solving it reveals the **secret word**, and the word is what Ludovica or Rebecca tell Susanna to get the day's gift.
+A mobile-first online advent calendar, built for **Safari on iPhone**. Every day from 1 to 24 December a door opens. Behind each door there is a **minigame** themed on Christmas, *Harry Potter* and *How I Met Your Mother* (seasons 1-6 only, no spoilers). Solving it reveals the **secret word**, and the word is what Ludovica or Rebecca tell Susanna to get the day's gift.
 
 > ⚠️ SPOILER: `content/days.js` and `SPOILER-tabella.*` contain the answers and the secret words. The repository is public by choice; the passwords are NOT in it (they live only in Cloudflare's secrets). The offline preview (`preview/`) is git-ignored because it embeds passwords.
 
@@ -123,7 +123,7 @@ Minigames and their `params`:
 
 | game | params |
 |---|---|
-| `memory` | `pairs`, `timeLimit`, `set` (`xmas` / `himym` / `mixed` cards) |
+| `memory` | `pairs`, `timeLimit`, `set` (`xmas` / `hp` / `himym` / `mixed` cards) |
 | `hangman` | `words: [{ w: 'WORD', h: 'hint' }]` (CAPITALS, spaces allowed), `lives`, easy: `revealVowels` |
 | `slide` | `size` (3), `shuffle` (number of random moves), `image` (`tree` / `village`), `timeLimit` |
 | `catch` | `target` (gifts to catch), `duration` (s), `speed` (1 = normal) |

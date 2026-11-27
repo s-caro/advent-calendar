@@ -5,14 +5,14 @@
 export const T = {
   siteTitle: 'Calendario dell\'Avvento',
   subtitle: 'per Ludovica e Rebecca',
-  intro: 'Ventiquattro porte, ventiquattro sfide, ventiquattro sorprese. Minigiochi di Natale e una birra al MacLaren\'s: il Natale quest\'anno si conquista un giorno alla volta. Sarà... leggen-aspetta-dario!',
+  intro: 'Ventiquattro porte, ventiquattro sfide, ventiquattro sorprese. Minigiochi di Natale, un pizzico di magia di Hogwarts e una birra al MacLaren\'s: il Natale quest\'anno si conquista un giorno alla volta. Sarà... leggen-aspetta-dario!',
 
   rulesTitle: 'Come funziona',
   rules: [
     { icon: 'gift', title: 'Una porta al giorno', text: 'Dal 1° al 24 dicembre, ogni mattina si accende una nuova porticina sul tuo calendario.' },
     { icon: 'moon', title: 'Niente sbirciatine', text: 'Ogni porta si apre solo nel suo giorno, a mezzanotte in punto. Cambiare la data del telefono non serve: il calendario guarda l\'orologio di Babbo Natale!' },
     { icon: 'stocking', title: 'Ti sei persa un giorno?', text: 'Niente panico: le porte dei giorni passati restano aperte e puoi recuperarle quando vuoi.' },
-    { icon: 'star', title: 'Un minigioco al giorno', text: 'Dietro ogni porta c\'è un minigioco: memory, quiz, labirinti, l\'impiccato di neve e tanto altro, a tema Natale e How I Met Your Mother. Se perdi, riprova: dopo 3 tentativi arriva la modalità facile!' },
+    { icon: 'star', title: 'Un minigioco al giorno', text: 'Dietro ogni porta c\'è un minigioco: memory, quiz, labirinti, l\'impiccato di neve e tanto altro, a tema Natale, Harry Potter e How I Met Your Mother. Se perdi, riprova: dopo 3 tentativi arriva la modalità facile!' },
     { icon: 'bell', title: 'La parola segreta', text: 'Quando vinci, appare la parola segreta del giorno. Resta salvata nel tuo calendario, così non la perdi.' },
     { icon: 'heart', title: 'Il regalo', text: 'Di\' la parola segreta a Susanna e riceverai il regalo del giorno. Niente parola, niente regalo!' },
     { icon: 'lantern', title: 'La tua pagina segreta', text: 'Ognuna ha la sua pagina privata, protetta da una password. Niente spionaggio tra sorelle di Natale!' },

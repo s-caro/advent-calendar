@@ -41,7 +41,7 @@ for (let i = 0; i < 10; i++) await page.tap(`.dot[data-i="${i}"] circle`, { forc
 await expectWin('dots');
 
 // memory (read the hidden faces and tap the pairs)
-await openDay('ludovica', 9);
+await openDay('ludovica', 20);
 const faces = await page.$$eval('.mem-card .mem-front', (els) => els.map((e) => e.innerHTML));
 const seen = new Map();
 faces.forEach((f, i) => { if (!seen.has(f)) seen.set(f, []); seen.get(f).push(i); });

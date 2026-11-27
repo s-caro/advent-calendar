@@ -25,6 +25,14 @@ export const ICONS = {
   cookie: `<circle cx="32" cy="32" r="22" fill="#d4a373"/><circle cx="32" cy="32" r="22" fill="none" stroke="#b07040" stroke-width="3"/><circle cx="24" cy="24" r="3" fill="#5e3713"/><circle cx="38" cy="22" r="2.5" fill="#5e3713"/><circle cx="40" cy="38" r="3" fill="#5e3713"/><circle cx="26" cy="40" r="2.5" fill="#5e3713"/><circle cx="32" cy="31" r="2" fill="#5e3713"/>`,
   heart: `<path d="M32 54S8 40 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30z" fill="#ef476f"/><path d="M18 22a6 6 0 0 1 6-6" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>`,
   sled: `<path d="M8 44h40a8 8 0 0 0 8-8" stroke="#ffd166" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M14 44v-6M40 44v-6" stroke="#ffd166" stroke-width="3"/><path d="M10 38h36l4-14H18z" fill="#e63946"/><rect x="22" y="14" width="14" height="12" rx="2" fill="#2a9d8f"/><path d="M29 14v12" stroke="#ffd166" stroke-width="3"/>`,
+  // ----- Wizarding school (original drawings) -----
+  wand: `<path d="M12 54L44 20" stroke="#5e3713" stroke-width="6" stroke-linecap="round"/><path d="M12 54l8-8" stroke="#3b220b" stroke-width="7" stroke-linecap="round"/><path d="M50 8l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffd166"/><circle cx="40" cy="12" r="1.6" fill="#fff"/><circle cx="56" cy="26" r="1.6" fill="#fff"/>`,
+  glasses: `<circle cx="20" cy="34" r="11" fill="#bde0fe" fill-opacity=".35" stroke="#223" stroke-width="4"/><circle cx="44" cy="34" r="11" fill="#bde0fe" fill-opacity=".35" stroke="#223" stroke-width="4"/><path d="M31 32q1-3 2 0M9 32L4 28M55 32l5-4" stroke="#223" stroke-width="3" fill="none"/>`,
+  bolt: `<path d="M36 4L14 36h14l-6 24 28-36H34z" fill="#ffd166" stroke="#e0a400" stroke-width="2" stroke-linejoin="round"/>`,
+  owl: `<ellipse cx="32" cy="38" rx="17" ry="20" fill="#f8fbff"/><path d="M16 22l6 6M48 22l-6 6" stroke="#cfd6ea" stroke-width="4"/><circle cx="25" cy="32" r="6" fill="#ffd166"/><circle cx="39" cy="32" r="6" fill="#ffd166"/><circle cx="25" cy="32" r="2.6" fill="#223"/><circle cx="39" cy="32" r="2.6" fill="#223"/><path d="M30 38l2 4 2-4z" fill="#f77f00"/><path d="M24 48q8 4 16 0M26 53q6 3 12 0" stroke="#cfd6ea" stroke-width="2" fill="none"/>`,
+  broom: `<path d="M50 6L26 38" stroke="#8d5524" stroke-width="5" stroke-linecap="round"/><path d="M26 34l8 8-14 18c-6-2-12-8-14-14z" fill="#e9c46a" stroke="#c98a00" stroke-width="2"/><path d="M24 38l-12 16M28 42L16 58" stroke="#c98a00" stroke-width="1.5"/><path d="M25 35l9 9" stroke="#e63946" stroke-width="3"/>`,
+  snitch: `<path d="M24 32C14 20 4 22 4 28s10 8 20 4zM40 32c10-12 20-10 20-4s-10 8-20 4z" fill="#f8fbff" stroke="#cfd6ea" stroke-width="1.5"/><circle cx="32" cy="32" r="9" fill="#ffd166" stroke="#e0a400" stroke-width="2"/><path d="M26 28q6 4 12 0" stroke="#e0a400" stroke-width="1.5" fill="none"/>`,
+  witchhat: `<path d="M32 4c-4 10-10 26-14 40h28C42 32 40 20 32 4z" fill="#264653"/><path d="M32 4c4 4 10 6 14 4" stroke="#264653" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="46" rx="26" ry="7" fill="#1d3640"/><rect x="19" y="36" width="26" height="6" fill="#ffd166"/><path d="M27 20l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#ffd166"/>`,
   // ----- How I Met Your Mother (original drawings, seasons 1-6) -----
   horn: `<path d="M14 40c0-10 8-18 18-18s18 8 18 18" fill="none" stroke="#4361ee" stroke-width="6"/><circle cx="32" cy="40" r="10" fill="none" stroke="#4361ee" stroke-width="5"/><path d="M50 40l8-12v24z" fill="#4361ee"/><path d="M8 38h8v6H8z" fill="#2b3f9e"/><circle cx="30" cy="24" r="3" fill="#bde0fe"/>`,
   umbrella: `<path d="M8 32a24 22 0 0 1 48 0q-4-4-8 0-4-4-8 0-4-4-8 0-4-4-8 0-4-4-8 0-4-4-8 0z" fill="#ffd166" stroke="#e0a400" stroke-width="2"/><path d="M32 32v18a5 5 0 0 1-10 0" fill="none" stroke="#5e3713" stroke-width="3" stroke-linecap="round"/><path d="M32 10v-4" stroke="#5e3713" stroke-width="3"/>`,
@@ -45,7 +53,8 @@ export const ICON_ORDER = [
 export const MEMORY_SETS = {
   xmas: ICON_ORDER,
   himym: ['horn', 'umbrella', 'tie', 'beer', 'maple', 'pineapple', 'goat'],
-  mixed: ['horn', 'umbrella', 'tie', 'beer', 'maple', 'pineapple', 'goat', 'star', 'bell', 'snowman', 'gift', 'tree'],
+  hp: ['wand', 'glasses', 'bolt', 'owl', 'broom', 'snitch', 'witchhat'],
+  mixed: ['horn', 'umbrella', 'tie', 'beer', 'maple', 'wand', 'glasses', 'owl', 'broom', 'snitch', 'star', 'bell', 'snowman', 'gift', 'tree'],
 };
 
 export function icon(name, cls = '') {
