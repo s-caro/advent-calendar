@@ -1,9 +1,10 @@
+# Always check for a new version (iPhone Safari and Home Screen apps cache hard).
+# Files are tiny, and unchanged files are answered with a quick "304 not modified".
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: same-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-/js/*
-  Cache-Control: public, max-age=300
-/css/*
-  Cache-Control: public, max-age=300
+  Cache-Control: no-cache
+/icons/*
+  Cache-Control: public, max-age=86400

@@ -146,7 +146,7 @@ function renderHome() {
     </section>
     <h2 class="h2">${T.chooseTitle}</h2>
     <p class="footer-note" style="margin-top:0">${T.chooseHint}</p>
-    <p class="footer-note"><a href="#/admin">${T.adminLink}</a></p>
+    <p class="footer-note"><a href="#/admin">${T.adminLink}</a> · <span>versione ${esc(document.querySelector('meta[name="app-version"]')?.content || 'dev')}</span></p>
     <div class="actions two" aria-label="${T.chooseTitle}">
       ${userBtn('ludovica', 'lud')}
       ${userBtn('rebecca', 'reb')}

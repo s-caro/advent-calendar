@@ -144,6 +144,7 @@ After editing:
 npm test          # checks 24 days each, unique words, nothing leaked to the front end
 npm run table     # regenerates SPOILER-tabella.csv / .md
 npm run preview   # regenerates the offline preview
+sh scripts/bump-version.sh   # new version number (shown at the bottom of the homepage)
 git commit -am "update riddles" && git push   # redeploys
 ```
 The site's other texts (rules, buttons, messages) are in **`public/js/texts.js`**.

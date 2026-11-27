@@ -82,8 +82,8 @@ let html = fs.readFileSync(path.join(root, 'public/index.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'public/css/style.css'), 'utf8');
 const iconSvg = fs.readFileSync(path.join(root, 'public/icons/icon.svg'));
 html = html
-  .replace('<link rel="stylesheet" href="/css/style.css">', `<style>${css}</style>`)
-  .replace('<script type="module" src="/js/app.js"></script>', `<script type="importmap">${JSON.stringify({ imports })}</script>\n<script type="module">${demo}</script>`)
+  .replace(/<link rel="stylesheet" href="\/css\/style\.css[^"]*">/, () => `<style>${css}</style>`)
+  .replace(/<script type="module" src="\/js\/app\.js[^"]*"><\/script>/, () => `<script type="importmap">${JSON.stringify({ imports })}</script>\n<script type="module">${demo}</script>`)
   .replace(/<link rel="(apple-touch-icon|manifest)"[^>]*>\n?/g, '')
   .replace('href="/icons/icon.svg"', `href="data:image/svg+xml;base64,${iconSvg.toString('base64')}"`)
   .replace('<title>Calendario dell\'Avvento</title>', '<title>ANTEPRIMA - Calendario dell\'Avvento</title>')
