@@ -151,8 +151,8 @@ a { color: var(--gold); }
 .btn.green { background: var(--green); color: #fff; box-shadow: 0 4px 0 var(--green2), 0 8px 20px rgba(0,0,0,.3); }
 .btn.ghost { background: rgba(255,255,255,.1); color: var(--snow); box-shadow: none; border: 1px solid rgba(255,255,255,.25); }
 .btn.small { min-height: 44px; font-size: 15px; padding: 8px 12px; }
-.btn.lud { background: #ff6b8b; color: #fff; box-shadow: 0 4px 0 #c94566, 0 8px 20px rgba(0,0,0,.3); }
-.btn.reb { background: #4fd1c5; color: var(--ink); box-shadow: 0 4px 0 #2c9c92, 0 8px 20px rgba(0,0,0,.3); }
+.btn.lud { background: #9b5de5; color: #fff; box-shadow: 0 4px 0 #6f3bb0, 0 8px 20px rgba(0,0,0,.3); }
+.btn.reb { background: #ff5fa2; color: #fff; box-shadow: 0 4px 0 #c93a78, 0 8px 20px rgba(0,0,0,.3); }
 
 /* ---------- card / forms ---------- */
 .card {
@@ -468,3 +468,6 @@ body.playing { overflow: hidden; overscroll-behavior: none; position: fixed; ins
 .icon-btn .note { position: relative; font-size: 24px; line-height: 1; color: var(--gold); }
 .icon-btn .note.off { color: #8e9ac0; }
 .icon-btn .note.off::after { content: ''; position: absolute; left: -3px; right: -3px; top: 50%; height: 2.5px; background: #ff9aa5; transform: rotate(-40deg); border-radius: 2px; }
+
+/* the heart on the user buttons sits on a white badge so it shows on the same-colour button */
+.btn.lud svg, .btn.reb svg { background: #fff; border-radius: 50%; padding: 4px; width: 34px; height: 34px; }

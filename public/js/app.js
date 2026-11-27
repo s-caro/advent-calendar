@@ -31,6 +31,10 @@ export function toast(text, ms = 2600) {
 
 function setAccent(user) {
   const s = USER_STYLE[user];
+  // Each girl's page uses her own heart as the Home Screen icon
+  // (iPhone reads it when she taps Share -> Add to Home Screen).
+  const link = document.querySelector('link[rel="apple-touch-icon"]');
+  if (link) link.href = s ? s.homeIcon : '/icons/apple-touch-icon.png';
   document.documentElement.style.setProperty('--accent', s ? s.accent : '#ffd166');
   document.documentElement.style.setProperty('--accent2', s ? s.accent2 : '#fff3b0');
 }

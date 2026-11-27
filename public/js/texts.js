@@ -151,8 +151,8 @@ export const T = {
 
 // Personal touch: color accent and decoration for each user (not secret).
 export const USER_STYLE = {
-  ludovica: { name: 'Ludovica', accent: '#ff6b8b', accent2: '#ffb3c1', icon: 'heart' },
-  rebecca: { name: 'Rebecca', accent: '#4fd1c5', accent2: '#b2f5ea', icon: 'snowflake' },
+  ludovica: { name: 'Ludovica', accent: '#b388ff', accent2: '#e2d4ff', icon: 'heartPurple', homeIcon: '/icons/heart-purple.png' },
+  rebecca: { name: 'Rebecca', accent: '#ff7eb6', accent2: '#ffd0e4', icon: 'heartPink', homeIcon: '/icons/heart-pink.png' },
 };
 
 export const WEEKDAYS = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];

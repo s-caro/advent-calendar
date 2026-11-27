@@ -164,8 +164,9 @@ In **Area riservata** (link at the bottom of the homepage, then the admin passwo
 
 1. Open the site in **Safari**.
 2. Tap **Share** (the square with the arrow) → **Add to Home Screen** (*Aggiungi alla schermata Home*) → **Add**.
-3. Open it from the new icon: it opens full screen, without the address bar.
-4. **Log in once more inside the icon.** On iOS a home-screen web app has its own separate cookies and storage, so the Safari login doesn't carry over. After that one login it remembers her until January.
+3. Each of them should do this **from her own page** (after logging in, or from her login page): the icon is then her heart, purple for Ludovica and pink for Rebecca. From the homepage the icon is a present.
+4. Open it from the new icon: it opens full screen, without the address bar.
+5. **Log in once more inside the icon.** On iOS a home-screen web app has its own separate cookies and storage, so the Safari login doesn't carry over. After that one login it remembers her until January.
 
 Progress is saved **on the server**, so nothing is lost if Safari clears its data (Safari deletes site data after 7 days without use) or if she switches between Safari and the icon.
 
