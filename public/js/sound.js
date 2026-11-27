@@ -1,12 +1,14 @@
 // Tiny synthesized sounds (Web Audio). Off by default; iOS only allows audio
 // after a user tap, so the AudioContext is created on the first sound after a tap.
 
+import { unlockIOSAudio, wake } from './ios-audio.js';
+
 const KEY = 'advent-sound';
 let ctx = null;
 
 export const sound = {
   get on() { return localStorage.getItem(KEY) === '1'; },
-  set on(v) { localStorage.setItem(KEY, v ? '1' : '0'); if (v) unlock(); },
+  set on(v) { localStorage.setItem(KEY, v ? '1' : '0'); if (v) { unlockIOSAudio(); unlock(); } },
   tone(freq = 660, dur = 0.12, type = 'sine', vol = 0.15, delay = 0) {
     if (!this.on) return;
     unlock();
@@ -33,7 +35,8 @@ function unlock() {
   if (!ctx) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
+    unlockIOSAudio();
     ctx = new AC();
   }
-  if (ctx.state === 'suspended') ctx.resume();
+  wake(ctx);
 }

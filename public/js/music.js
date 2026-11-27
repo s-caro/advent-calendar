@@ -3,6 +3,8 @@
 // Web Audio (music-box bells + soft bass). No audio files, nothing copyrighted.
 // Off by default. iOS only allows audio after a tap, so it starts on a tap.
 
+import { unlockIOSAudio, stopSilent, wake } from './ios-audio.js';
+
 const KEY = 'advent-music';
 let ctx = null;
 let master = null;
@@ -91,6 +93,7 @@ function schedule(song, start) {
 }
 
 function tick() {
+  if (ctx.state !== 'running') { wake(ctx); return; }
   // schedule ~1.5 s ahead, refill when the song ends
   while (true) {
     if (!queue.length) {
@@ -110,6 +113,7 @@ export const music = {
   start() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
+    unlockIOSAudio();
     if (!ctx) {
       ctx = new AC();
       master = ctx.createGain();
@@ -119,7 +123,10 @@ export const music = {
       lp.frequency.value = 3500;
       master.connect(lp).connect(ctx.destination);
     }
-    if (ctx.state === 'suspended') ctx.resume();
+    wake(ctx);
+    // iOS needs a sound started right inside the tap: a tiny silent blip.
+    const o = ctx.createOscillator(); const g0 = ctx.createGain(); g0.gain.value = 0.0001;
+    o.connect(g0).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.05);
     if (!timer) { queue = []; nextTime = 0; timer = setInterval(tick, 200); tick(); }
   },
   stop() {
@@ -127,6 +134,7 @@ export const music = {
     timer = null;
     queue = [];
     if (ctx) ctx.suspend();
+    stopSilent();
   },
   toggle() {
     const on = !this.on;
@@ -137,9 +145,13 @@ export const music = {
 };
 
 // If music was on last time, start it at the first tap (iOS rule).
+// (iOS counts 'touchend' and 'click' as real taps, not 'pointerdown'.)
 if (music.on) {
-  const first = () => { music.start(); window.removeEventListener('pointerdown', first); };
-  window.addEventListener('pointerdown', first);
+  const first = () => {
+    music.start();
+    ['touchend', 'click'].forEach((t) => window.removeEventListener(t, first, true));
+  };
+  ['touchend', 'click'].forEach((t) => window.addEventListener(t, first, true));
 }
 // Pause when the app goes to the background.
 document.addEventListener('visibilitychange', () => {
