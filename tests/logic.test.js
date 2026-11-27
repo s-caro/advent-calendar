@@ -55,7 +55,7 @@ describe('answer normalization', () => {
 
 // ------------------------------------------------------------------ content
 describe('content file', () => {
-  const games = ['memory', 'slide', 'catch', 'wordsearch', 'anagram', 'spot', 'maze', 'dots', 'quiz', 'simon', 'jigsaw', 'finale'];
+  const games = ['memory', 'slide', 'catch', 'wordsearch', 'anagram', 'spot', 'maze', 'dots', 'quiz', 'simon', 'jigsaw', 'hangman', 'finale'];
   test('24 days per user, unique non-repeating words, valid fields', () => {
     const all = [];
     for (const u of Object.keys(USERS)) {
@@ -73,10 +73,6 @@ describe('content file', () => {
       });
     }
     assert.equal(new Set(all).size, all.length, 'secret words must be unique');
-  });
-  test('riddle answers differ between the two users', () => {
-    const a = new Set(DAYS.ludovica.filter((d) => d.type === 'riddle').map((d) => normalize(d.answers[0])));
-    for (const d of DAYS.rebecca.filter((x) => x.type === 'riddle')) assert.ok(!a.has(normalize(d.answers[0])));
   });
   test('no secret word or answer is present in the public front end', () => {
     const dir = path.resolve('public');
@@ -153,6 +149,12 @@ describe('API', () => {
   });
 
   test('doors open by SERVER date in Rome; riddle answer and word are hidden until solved', async () => {
+    // All the real days are minigames: plug in a riddle day to test the riddle path.
+    const original = DAYS.ludovica[0];
+    DAYS.ludovica[0] = { day: 1, type: 'riddle', title: 'T', question: 'Chi racconta la storia?', answers: ['ted', 'ted mosby'], hints: ['h1', 'h2'], word: 'Parola Prova' };
+    try { await riddleFlow(); } finally { DAYS.ludovica[0] = original; }
+  });
+  async function riddleFlow() {
     const c = client(makeEnv());
     await c.login('ludovica', 'pw-ludo');
     at('2026-11-30T22:30:00Z'); // 23:30 in Rome, 30 November
@@ -168,11 +170,11 @@ describe('API', () => {
     assert.equal(r.data.hints.length, 0, 'no hint before a wrong answer');
     assert.equal((await c.call('/api/day/2')).status, 403, 'tomorrow is locked');
 
-    const wrong = await c.call('/api/day/1/answer', { answer: 'Hermione' });
+    const wrong = await c.call('/api/day/1/answer', { answer: 'Barney' });
     assert.equal(wrong.data.correct, false);
     assert.equal(wrong.data.word, undefined);
     assert.equal(wrong.data.hints.length, 1, 'first hint after one wrong answer');
-    const right = await c.call('/api/day/1/answer', { answer: 'Harry Potter!' });
+    const right = await c.call('/api/day/1/answer', { answer: 'Ted Mosby!' });
     assert.equal(right.data.word, d1.word);
     const again = await c.call('/api/day/1/answer', { answer: 'something else' });
     assert.equal(again.data.word, d1.word, 'same word every time');
@@ -180,6 +182,16 @@ describe('API', () => {
     assert.equal(cal.data.days[0].state, 'solved');
     assert.equal(cal.data.days[0].word, d1.word);
     assert.ok(!cal.text.includes(DAYS.ludovica[1].word), 'other words not in calendar');
+  }
+
+  test('a minigame day sends its settings but never the word', async () => {
+    at('2026-12-06T10:00:00Z');
+    const c = client(makeEnv());
+    await c.login('ludovica', 'pw-ludo');
+    const r = await c.call('/api/day/6');
+    assert.equal(r.status, 200);
+    assert.equal(r.data.game, DAYS.ludovica[5].game);
+    assert.ok(!r.text.includes(DAYS.ludovica[5].word));
   });
 
   test('missed days: open by default, closed when ALLOW_MISSED_DAYS=false', async () => {
@@ -237,15 +249,18 @@ describe('API', () => {
     const prev = await a.call('/api/calendar?as=rebecca&date=2026-12-05');
     assert.equal(prev.data.today, 5);
     assert.equal(prev.data.test, true);
-    const ans = DAYS.rebecca[0].answers[0];
-    assert.ok((await a.call('/api/day/1/answer?as=rebecca&date=2026-12-05', { answer: ans })).data.word);
+    const { ticket } = (await a.call('/api/day/1/start?as=rebecca&date=2026-12-05', {})).data;
+    at('2026-11-27T12:05:00Z');
+    assert.ok((await a.call('/api/day/1/win?as=rebecca&date=2026-12-05', { ticket })).data.word);
     // real progress untouched
     const real = await a.call('/api/admin/overview?store=real');
     assert.equal(real.data.users.rebecca.days[0].solvedAt, null);
     const test = await a.call('/api/admin/overview?store=test');
     assert.ok(test.data.users.rebecca.days[0].solvedAt);
     // save=0 does not store
-    await a.call('/api/day/3/answer?as=rebecca&date=2026-12-05&save=0', { answer: DAYS.rebecca[2].answers[0] });
+    const t3 = (await a.call('/api/day/3/start?as=rebecca&date=2026-12-05&save=0', {})).data.ticket;
+    at('2026-11-27T12:10:00Z');
+    assert.ok((await a.call('/api/day/3/win?as=rebecca&date=2026-12-05&save=0', { ticket: t3 })).data.word);
     assert.equal((await a.call('/api/admin/overview?store=test')).data.users.rebecca.days[2].solvedAt, null);
     // reset requires confirmation
     assert.equal((await a.call('/api/admin/reset', { scope: 'test' })).status, 400);

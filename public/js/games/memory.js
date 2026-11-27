@@ -1,10 +1,11 @@
 // Memory: flip two cards at a time, find all the pairs before time runs out.
-import { icon, ICON_ORDER } from '../art.js';
+import { icon, MEMORY_SETS } from '../art.js';
 import { shuffle } from './runner.js';
 
 export function create(area, p, ctx) {
-  const pairs = Math.min(p.pairs || 6, 10);
-  const names = shuffle(ICON_ORDER).slice(0, pairs);
+  const set = MEMORY_SETS[p.set] || MEMORY_SETS.xmas;
+  const pairs = Math.min(p.pairs || 6, set.length);
+  const names = shuffle(set).slice(0, pairs);
   const cards = shuffle([...names, ...names]);
   const cols = cards.length <= 8 ? 4 : cards.length <= 12 ? 4 : 4;
   area.innerHTML = `<div class="mem-grid" style="grid-template-columns:repeat(${cols},1fr)">${cards.map((n, i) =>

@@ -22,9 +22,9 @@ Before **1 December 2026**. Detailed steps are in [README → Deploy step by ste
 ## Check
 - [ ] Open the `…pages.dev` address on your iPhone in Safari: homepage OK
 - [ ] Log in as Ludovica: the calendar shows 24 locked doors
-- [ ] Area riservata → admin password → Modalità test: try a riddle and a minigame for each of them, on a few dates
+- [ ] Area riservata → admin password → Modalità test: try a few doors for each of them, on a few dates
 - [ ] Add to Home Screen on your iPhone and check the login works inside the icon too
-- [ ] Read `SPOILER-tabella.csv` and change any riddle or word you don't like (in `content/days.js`, then push)
+- [ ] Read `SPOILER-tabella.csv` and change any game or word you don't like (in `content/days.js`, then push)
 
 ## Before the start
 - [ ] Area riservata → **RESET TOTALE** (type `RESET`) on 30 November

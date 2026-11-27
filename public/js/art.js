@@ -25,6 +25,14 @@ export const ICONS = {
   cookie: `<circle cx="32" cy="32" r="22" fill="#d4a373"/><circle cx="32" cy="32" r="22" fill="none" stroke="#b07040" stroke-width="3"/><circle cx="24" cy="24" r="3" fill="#5e3713"/><circle cx="38" cy="22" r="2.5" fill="#5e3713"/><circle cx="40" cy="38" r="3" fill="#5e3713"/><circle cx="26" cy="40" r="2.5" fill="#5e3713"/><circle cx="32" cy="31" r="2" fill="#5e3713"/>`,
   heart: `<path d="M32 54S8 40 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30z" fill="#ef476f"/><path d="M18 22a6 6 0 0 1 6-6" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>`,
   sled: `<path d="M8 44h40a8 8 0 0 0 8-8" stroke="#ffd166" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M14 44v-6M40 44v-6" stroke="#ffd166" stroke-width="3"/><path d="M10 38h36l4-14H18z" fill="#e63946"/><rect x="22" y="14" width="14" height="12" rx="2" fill="#2a9d8f"/><path d="M29 14v12" stroke="#ffd166" stroke-width="3"/>`,
+  // ----- How I Met Your Mother (original drawings, seasons 1-6) -----
+  horn: `<path d="M14 40c0-10 8-18 18-18s18 8 18 18" fill="none" stroke="#4361ee" stroke-width="6"/><circle cx="32" cy="40" r="10" fill="none" stroke="#4361ee" stroke-width="5"/><path d="M50 40l8-12v24z" fill="#4361ee"/><path d="M8 38h8v6H8z" fill="#2b3f9e"/><circle cx="30" cy="24" r="3" fill="#bde0fe"/>`,
+  umbrella: `<path d="M8 32a24 22 0 0 1 48 0q-4-4-8 0-4-4-8 0-4-4-8 0-4-4-8 0-4-4-8 0-4-4-8 0z" fill="#ffd166" stroke="#e0a400" stroke-width="2"/><path d="M32 32v18a5 5 0 0 1-10 0" fill="none" stroke="#5e3713" stroke-width="3" stroke-linecap="round"/><path d="M32 10v-4" stroke="#5e3713" stroke-width="3"/>`,
+  tie: `<path d="M24 6h16l-4 8h-8z" fill="#264653"/><path d="M28 14h8l6 32-10 12-10-12z" fill="#e63946"/><path d="M30 22l10 8M28 32l12 8M28 42l8 6" stroke="#ffd166" stroke-width="2"/><path d="M14 6l10 0 8 10 8-10h10" stroke="#fff" stroke-width="3" fill="none"/>`,
+  beer: `<rect x="16" y="18" width="26" height="38" rx="4" fill="#f4b400"/><path d="M42 26h5a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-5" stroke="#cfd6ea" stroke-width="4" fill="none"/><path d="M14 18c0-6 6-8 9-5 2-5 10-5 12 0 3-3 9-1 9 5z" fill="#fff"/><path d="M22 28v20M30 28v20M36 28v20" stroke="#fff" stroke-width="2" opacity=".5"/>`,
+  maple: `<path d="M32 4l5 12 7-4-2 14 10-6-3 10 8 2-12 10 2 6-13-2v14h-4V46l-13 2 2-6L7 32l8-2-3-10 10 6-2-14 7 4z" fill="#e63946"/>`,
+  pineapple: `<ellipse cx="32" cy="42" rx="14" ry="18" fill="#f4b400"/><path d="M20 34l24 18M20 46l20-16M24 56l20-16M44 34L22 52" stroke="#c98a00" stroke-width="2"/><path d="M32 24c-2-8-8-14-14-14 4 4 6 8 8 14zm0 0c2-8 8-14 14-14-4 4-6 8-8 14zm0 0c0-8 0-14 0-20" stroke="#2a9d8f" stroke-width="4" fill="#2a9d8f" stroke-linejoin="round"/>`,
+  goat: `<ellipse cx="30" cy="40" rx="16" ry="11" fill="#f1ece2"/><path d="M18 48v10M24 49v9M36 49v9M42 47v10" stroke="#8d7b68" stroke-width="3"/><circle cx="46" cy="28" r="8" fill="#f1ece2"/><path d="M42 21c-2-6 0-10 4-12M50 21c2-6 0-10-4-12" stroke="#8d7b68" stroke-width="2.5" fill="none"/><circle cx="48" cy="27" r="1.4" fill="#223"/><path d="M46 36v6" stroke="#cfc4b4" stroke-width="3"/>`,
   house: `<path d="M10 30L32 12l22 18v24H10z" fill="#e9c46a"/><path d="M6 32L32 10l26 22" stroke="#e63946" stroke-width="6" fill="none" stroke-linejoin="round"/><rect x="27" y="38" width="10" height="16" fill="#8d5524"/><rect x="15" y="34" width="8" height="8" fill="#ffd166" stroke="#8d5524" stroke-width="1.5"/><rect x="41" y="34" width="8" height="8" fill="#ffd166" stroke="#8d5524" stroke-width="1.5"/><path d="M6 32q10-4 26-22 16 18 26 22" stroke="#fff" stroke-width="3" fill="none"/>`,
 };
 
@@ -33,6 +41,12 @@ export const ICON_ORDER = [
   'holly', 'candle', 'snowflake', 'tree', 'gift', 'moon', 'mug', 'wreath',
   'bow', 'lantern', 'pinecone', 'hat', 'cookie', 'sled', 'house', 'heart',
 ];
+
+export const MEMORY_SETS = {
+  xmas: ICON_ORDER,
+  himym: ['horn', 'umbrella', 'tie', 'beer', 'maple', 'pineapple', 'goat'],
+  mixed: ['horn', 'umbrella', 'tie', 'beer', 'maple', 'pineapple', 'goat', 'star', 'bell', 'snowman', 'gift', 'tree'],
+};
 
 export function icon(name, cls = '') {
   return `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${ICONS[name] || ICONS.star}</svg>`;

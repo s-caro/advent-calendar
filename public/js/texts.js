@@ -5,14 +5,14 @@
 export const T = {
   siteTitle: 'Calendario dell\'Avvento',
   subtitle: 'per Ludovica e Rebecca',
-  intro: 'Ventiquattro porte, ventiquattro sfide, ventiquattro sorprese. Indovinelli da Hogwarts e dal MacLaren\'s, minigiochi e magia: il Natale quest\'anno si conquista un giorno alla volta!',
+  intro: 'Ventiquattro porte, ventiquattro sfide, ventiquattro sorprese. Minigiochi di Natale e una birra al MacLaren\'s: il Natale quest\'anno si conquista un giorno alla volta. Sarà... leggen-aspetta-dario!',
 
   rulesTitle: 'Come funziona',
   rules: [
     { icon: 'gift', title: 'Una porta al giorno', text: 'Dal 1° al 24 dicembre, ogni mattina si accende una nuova porticina sul tuo calendario.' },
     { icon: 'moon', title: 'Niente sbirciatine', text: 'Ogni porta si apre solo nel suo giorno, a mezzanotte in punto. Cambiare la data del telefono non serve: il calendario guarda l\'orologio di Babbo Natale!' },
     { icon: 'stocking', title: 'Ti sei persa un giorno?', text: 'Niente panico: le porte dei giorni passati restano aperte e puoi recuperarle quando vuoi.' },
-    { icon: 'star', title: 'Indovinello o minigioco', text: 'Dietro ogni porta c\'è un indovinello da risolvere o un minigioco da vincere. Se sbagli, riprova: arrivano anche gli aiutini!' },
+    { icon: 'star', title: 'Un minigioco al giorno', text: 'Dietro ogni porta c\'è un minigioco: memory, quiz, labirinti, l\'impiccato di neve e tanto altro, a tema Natale e How I Met Your Mother. Se perdi, riprova: dopo 3 tentativi arriva la modalità facile!' },
     { icon: 'bell', title: 'La parola segreta', text: 'Quando vinci, appare la parola segreta del giorno. Resta salvata nel tuo calendario, così non la perdi.' },
     { icon: 'heart', title: 'Il regalo', text: 'Di\' la parola segreta a Susanna e riceverai il regalo del giorno. Niente parola, niente regalo!' },
     { icon: 'lantern', title: 'La tua pagina segreta', text: 'Ognuna ha la sua pagina privata, protetta da una password. Niente spionaggio tra sorelle di Natale!' },
@@ -81,11 +81,13 @@ export const T = {
   stepDone: 'Ottimo! Ora la prossima prova…',
   next: 'Avanti',
   time: 'Tempo',
+  musicOn: 'Musica accesa',
+  musicOff: 'Musica spenta',
   soundOn: 'Suono attivo',
   soundOff: 'Suono spento',
 
   games: {
-    memory: { name: 'Memory di Natale', rules: 'Gira le carte due alla volta e trova tutte le coppie uguali prima che finisca il tempo.' },
+    memory: { name: 'Memory', rules: 'Gira le carte due alla volta e trova tutte le coppie uguali prima che finisca il tempo.' },
     slide: { name: 'Puzzle scorrevole', rules: 'Tocca un tassello vicino allo spazio vuoto per farlo scorrere. Rimetti in ordine l\'immagine!' },
     catch: { name: 'Acchiappa i regali', rules: 'Trascina la slitta con il dito e prendi i regali che cadono. Attenta al carbone: ti fa perdere un regalo!' },
     wordsearch: { name: 'Cerca le parole', rules: 'Trova le parole nascoste nella griglia: trascina il dito dalla prima all\'ultima lettera (oppure tocca la prima e poi l\'ultima). Le parole vanno in orizzontale, verticale o diagonale.' },
@@ -96,6 +98,7 @@ export const T = {
     quiz: { name: 'Quiz', rules: 'Rispondi alle domande. Ne devi indovinare abbastanza per vincere!' },
     simon: { name: 'Le palline luminose', rules: 'Guarda quali palline si accendono e poi toccale nello stesso ordine. Ogni turno la sequenza si allunga!' },
     jigsaw: { name: 'Puzzle', rules: 'Tocca due tasselli per scambiarli di posto. Ricomponi l\'immagine!' },
+    hangman: { name: 'L\'impiccato di neve', rules: 'Indovina la parola una lettera alla volta. Ogni lettera sbagliata scioglie un pezzo del pupazzo di neve: salvalo!' },
     finale: { name: 'Il Gran Finale', rules: 'L\'ultima porta è speciale: tre prove di fila! Vincile tutte per scoprire l\'ultima parola segreta.' },
   },
   quizNeed: (n, tot) => `Servono ${n} risposte giuste su ${tot}.`,
@@ -112,6 +115,8 @@ export const T = {
   check: 'Controlla',
   clear: 'Cancella',
   anagramWord: (i, n) => `Parola ${i} di ${n}`,
+  hangWord: (i, n) => `Parola ${i} di ${n}`,
+  hangLost: (w) => `Il pupazzo si è sciolto! La parola era ${w}.`,
 
   admin: {
     title: 'Area riservata',

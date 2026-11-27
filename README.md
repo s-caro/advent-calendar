@@ -1,6 +1,6 @@
 # Calendario dell'Avvento 🎄 (Ludovica & Rebecca)
 
-A mobile-first online advent calendar, built for **Safari on iPhone**. Every day from 1 to 24 December a door opens. Behind each door there is a riddle or a minigame. Solving it reveals the **secret word**, and the word is what Ludovica or Rebecca tell Susanna to get the day's gift.
+A mobile-first online advent calendar, built for **Safari on iPhone**. Every day from 1 to 24 December a door opens. Behind each door there is a **minigame** themed on Christmas and *How I Met Your Mother* (seasons 1-6 only, no spoilers). Solving it reveals the **secret word**, and the word is what Ludovica or Rebecca tell Susanna to get the day's gift.
 
 > ⚠️ SPOILER: `content/days.js` and `SPOILER-tabella.*` contain the answers and the secret words. The repository is public by choice; the passwords are NOT in it (they live only in Cloudflare's secrets). The offline preview (`preview/`) is git-ignored because it embeds passwords.
 
@@ -27,7 +27,7 @@ A mobile-first online advent calendar, built for **Safari on iPhone**. Every day
 |---|---|---|
 | Front end | `public/` | Static HTML/CSS/JS (no framework, about 100 KB of code). Italian texts in `public/js/texts.js`. |
 | Server | `functions/api/[[path]].js` → `src/server/` | Cloudflare Pages Functions. Login, date locking, answer checks, minigame checks, admin. |
-| Content | `content/days.js` | **Server only.** All 48 days: riddles, accepted answers, hints, game settings, secret words. |
+| Content | `content/days.js` | **Server only.** All 48 days: game settings and secret words. |
 | Data | Cloudflare KV | Progress for each user (`progress:ludovica`, `progress:rebecca`) and test progress (`test:*`). |
 
 **Hosting choice.** These were the free options compared:
@@ -96,7 +96,12 @@ From now on every push to GitHub redeploys automatically (about 1 minute).
 
 ## Edit the riddles, games and words
 
-Everything is in **`content/days.js`**, one block per day. Each block is commented. For example:
+Everything is in **`content/days.js`**, one line or block per day. For example:
+```js
+g(9, 'memory', "Memory al MacLaren's", { set: 'himym', pairs: 6, timeLimit: 100 }, { set: 'himym', pairs: 4, timeLimit: 160 }, 'Gnomo Curioso'),
+//  day  game      title                  normal settings                             easy settings (after 3 failed tries)        secret word
+```
+The server also still supports typed **riddle** days (answer checked on the server, hints after wrong answers), if you ever want one back:
 ```js
 {
   day: 10, type: 'riddle', title: "Lo smistamento",
@@ -118,7 +123,8 @@ Minigames and their `params`:
 
 | game | params |
 |---|---|
-| `memory` | `pairs`, `timeLimit` |
+| `memory` | `pairs`, `timeLimit`, `set` (`xmas` / `himym` / `mixed` cards) |
+| `hangman` | `words: [{ w: 'WORD', h: 'hint' }]` (CAPITALS, spaces allowed), `lives`, easy: `revealVowels` |
 | `slide` | `size` (3), `shuffle` (number of random moves), `image` (`tree` / `village`), `timeLimit` |
 | `catch` | `target` (gifts to catch), `duration` (s), `speed` (1 = normal) |
 | `wordsearch` | `size`, `words` (CAPITALS), `timeLimit`, easy: `showFirst` |
@@ -170,7 +176,7 @@ Area riservata → **Scarica backup (JSON)** downloads all progress. **Ripristin
 ## Anti-cheat: what is protected (honestly)
 
 - ✅ **Dates:** the door of day D opens at 00:00 on December D, Rome time, **according to the server clock**. Changing the phone's date does nothing.
-- ✅ **Riddles:** the answers and the secret words are **never sent** to the browser before the day is solved. The answer is checked on the server, which only then returns the word (tested automatically).
+- ✅ **Secret words** are **never sent** to the browser before the day is won (tested automatically).
 - ✅ **Privacy:** each login only sees its own calendar, challenges, words and photo.
 - ⚠️ **Minigames:** the browser tells the server "I won", with a signed ticket the server gave out at the start. The server checks the day is open, that the ticket belongs to that user and day, and that a plausible minimum time has passed. **A determined person with developer tools could still fake a minigame win.** For a gift game between friends this is fine: they would need to read the code to cheat, and they would still only get one word.
 
@@ -180,7 +186,7 @@ Area riservata → **Scarica backup (JSON)** downloads all progress. **Ripristin
 - Inputs use an 18 px font (no automatic zoom). `touch-action: manipulation` removes the tap delay.
 - During games the page is locked (`position: fixed`, `overscroll-behavior: none`, `touch-action: none`), so there is no scrolling and no pull-to-refresh bounce. `touchmove` listeners with `passive: false` are only on the word search grid and the sled game.
 - Game elements have no text selection and no iOS long-press callout.
-- Sound is **off by default**. The 🔇/🔊 button starts Web Audio only after a tap. Nothing depends on vibration.
+- Sound effects and **music** are **off by default**, each with its own button (🔇 and ♫), and start only after a tap. The music is synthesized live with Web Audio: traditional public-domain carols (*Jingle Bells*, *We Wish You a Merry Christmas*, *Deck the Halls*) as a music box with soft bass, no audio files. It pauses when the app goes to the background. Nothing depends on vibration. To change the songs, edit `public/js/music.js`.
 - Only Safari-supported APIs are used: Pointer Events, Web Audio, Canvas 2D, ES modules, `fetch`, CSS Grid and `aspect-ratio` (iOS 15+).
 - One-column layout down to 320 px wide, touch targets at least 44 px, and main buttons in a sticky bar at the bottom (thumb zone).
 - `prefers-reduced-motion` turns off the snow, the confetti and the animations.
@@ -196,7 +202,8 @@ public/                    ← the site (static)
   js/app.js                ← pages: home, login, calendar, day, reveal
   js/texts.js              ← every Italian text of the site
   js/admin.js, api.js, art.js (SVG artwork), sound.js
-  js/games/*.js            ← the 11 minigames + runner.js (rules, timer, retry, easy mode)
+  js/games/*.js            ← the 12 minigames + runner.js (rules, timer, retry, easy mode)
+  js/music.js              ← background music (public-domain carols, synthesized)
 functions/api/[[path]].js  ← Cloudflare entry point for /api/*
 src/server/                ← router (API), dates, normalize, crypto, store, config, photos
 private/photos/            ← original photos (sent only after login)

@@ -55,20 +55,10 @@ await page.waitForSelector('.grid');
 await shot('03-calendar');
 await shot('03-calendar-full', true);
 
-// A riddle day (day 10 on 10 December)
-await preview('ludovica', '2026-12-10');
-await open('/#/porta/10');
-await page.waitForSelector('.question');
-await shot('04-riddle');
-await page.fill('#ans', 'bacchetta');
-await page.click('[data-submit]');
-await page.waitForTimeout(500);
-await shot('05-riddle-wrong');
-await page.fill('#ans', 'il Cappello parlante!');
-await page.click('[data-submit]');
-await page.waitForSelector('.reveal');
-await page.waitForTimeout(400);
-await shot('06-reveal');
+// Today's minigame (day 9 on 9 December): rules screen
+await open('/#/porta/9');
+await page.waitForSelector('[data-start]');
+await shot('04-day-rules');
 
 // Rebecca calendar
 for (const d of [1, 2, 3, 4]) await post('/api/admin/day?store=test', { user: 'rebecca', day: d, action: 'solve' });

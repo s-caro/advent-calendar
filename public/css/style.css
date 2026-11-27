@@ -451,3 +451,20 @@ body.playing { overflow: hidden; overscroll-behavior: none; position: fixed; ins
 
 /* catch */
 .game-area canvas.catch { display: block; width: 100%; height: 100%; border-radius: 16px; background: linear-gradient(#22336a, #16234a); touch-action: none; }
+
+/* hangman */
+.hm { width: 100%; display: grid; gap: 10px; justify-items: center; }
+.hm-snow { width: 84px; height: 84px; }
+.hm-hint { margin: 0; text-align: center; font-weight: 700; color: var(--accent2); font-size: 17px; }
+.hm-word { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: center; min-height: 44px; }
+.hm-part { display: flex; gap: 4px; }
+.hm-l { width: 24px; height: 34px; border-bottom: 3px solid var(--gold); font-size: 24px; font-weight: 900; text-align: center; }
+.hm-word.solved .hm-l { color: var(--green); }
+.hm-keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; width: min(100%, 420px); margin-top: 6px; }
+.hm-key { min-height: 46px; border-radius: 10px; border: 0; background: var(--snow); color: var(--ink); font-size: 19px; font-weight: 900; cursor: pointer; }
+.hm-key.ok { background: var(--green); color: #fff; }
+.hm-key.no { background: rgba(255,255,255,.15); color: rgba(255,255,255,.5); }
+
+.icon-btn .note { position: relative; font-size: 24px; line-height: 1; color: var(--gold); }
+.icon-btn .note.off { color: #8e9ac0; }
+.icon-btn .note.off::after { content: ''; position: absolute; left: -3px; right: -3px; top: 50%; height: 2.5px; background: #ff9aa5; transform: rotate(-40deg); border-radius: 2px; }

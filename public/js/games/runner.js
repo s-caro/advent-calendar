@@ -7,7 +7,7 @@ import { sound } from '../sound.js';
 
 const GAME_ICONS = {
   memory: 'ornament', slide: 'house', catch: 'sled', wordsearch: 'snowflake', anagram: 'bell', spot: 'lantern',
-  maze: 'mitten', dots: 'star', quiz: 'cookie', simon: 'bow', jigsaw: 'tree', finale: 'gift',
+  maze: 'mitten', dots: 'star', quiz: 'cookie', simon: 'bow', jigsaw: 'tree', hangman: 'snowman', finale: 'gift',
 };
 const EASY_AFTER = 3;
 
@@ -15,7 +15,7 @@ const loaders = {
   memory: () => import('./memory.js'), slide: () => import('./slide.js'), catch: () => import('./catch.js'),
   wordsearch: () => import('./wordsearch.js'), anagram: () => import('./anagram.js'), spot: () => import('./spot.js'),
   maze: () => import('./maze.js'), dots: () => import('./dots.js'), quiz: () => import('./quiz.js'),
-  simon: () => import('./simon.js'), jigsaw: () => import('./jigsaw.js'),
+  simon: () => import('./simon.js'), jigsaw: () => import('./jigsaw.js'), hangman: () => import('./hangman.js'),
 };
 
 /**

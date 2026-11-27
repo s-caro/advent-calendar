@@ -7,12 +7,13 @@ import { DAYS, USERS } from '../content/days.js';
 
 const GAME_NAMES = {
   memory: 'Memory', slide: 'Puzzle scorrevole', catch: 'Acchiappa i regali', wordsearch: 'Cerca le parole', anagram: 'Anagrammi',
-  spot: 'Trova le differenze', maze: 'Labirinto', dots: 'Unisci i puntini', quiz: 'Quiz', simon: 'Palline luminose (Simon)', jigsaw: 'Puzzle', finale: 'Gran Finale (3 prove)',
+  spot: 'Trova le differenze', maze: 'Labirinto', dots: 'Unisci i puntini', quiz: 'Quiz', simon: 'Palline luminose (Simon)', jigsaw: 'Puzzle', hangman: 'Impiccato di neve', finale: 'Gran Finale (3 prove)',
 };
 
 function describeGame(game, p) {
   switch (game) {
-    case 'memory': return [`${p.pairs} coppie in ${p.timeLimit}s`, 'Trovare tutte le coppie'];
+    case 'memory': return [`${p.pairs} coppie (${({ himym: 'carte HIMYM', mixed: 'carte HIMYM + Natale' })[p.set] || 'carte di Natale'}) in ${p.timeLimit}s`, 'Trovare tutte le coppie'];
+    case 'hangman': return [p.words.map((x) => `${x.w} (${x.h})`).join(' / '), `Indovinare tutte le parole (${p.lives} errori per parola)`];
     case 'slide': return [`Puzzle ${p.size}x${p.size}, immagine "${p.image}"`, `Ricomporre l'immagine entro ${p.timeLimit}s`];
     case 'catch': return [`Prendere ${p.target} regali in ${p.duration}s`, `${p.target} regali presi (il carbone toglie 1)`];
     case 'wordsearch': return [`Griglia ${p.size}x${p.size}: ${p.words.join(', ')}`, `Trovare tutte le parole entro ${p.timeLimit}s`];
@@ -23,7 +24,7 @@ function describeGame(game, p) {
     case 'quiz': return [p.questions.map((q) => `${q.q} [${q.options[q.correct]}]`).join(' / '), `Almeno ${p.need} risposte giuste su ${p.questions.length}`];
     case 'simon': return [`Sequenza di ${p.length}`, 'Ripetere tutta la sequenza'];
     case 'jigsaw': return [`Puzzle ${p.size}x${p.size}, immagine "${p.image}"`, `Ricomporre entro ${p.timeLimit}s`];
-    case 'finale': return [p.steps.map((s) => GAME_NAMES[s.game]).join(' + '), 'Vincere tutte e 3 le prove'];
+    case 'finale': return [p.steps.map((s) => `${GAME_NAMES[s.game]}${s.game === 'quiz' ? ': ' + s.params.questions.map((x) => `${x.q} [${x.options[x.correct]}]`).join(' / ') : ''}`).join(' + '), 'Vincere tutte e 3 le prove'];
     default: return ['', ''];
   }
 }
@@ -45,5 +46,5 @@ const head = ['Utente', 'Data', 'Tipo', 'Titolo', 'Sfida', 'Risposta / come si v
 const csvCell = (s) => `"${String(s).replace(/"/g, '""')}"`;
 fs.writeFileSync('SPOILER-tabella.csv', '﻿' + ['SPOILER - NON CONDIVIDERE', head.map(csvCell).join(';'), ...rows.map((r) => r.map(csvCell).join(';'))].join('\n'));
 const mdCell = (s) => String(s).replace(/\|/g, '/').replace(/\n/g, ' ');
-fs.writeFileSync('SPOILER-tabella.md', `# ⚠️ SPOILER - NON CONDIVIDERE ⚠️\n\nTutte le 48 porte, le risposte e le parole segrete. Generato da \`content/days.js\` con \`npm run table\`.\n\n| ${head.join(' | ')} |\n|${head.map(() => '---').join('|')}|\n${rows.map((r) => `| ${r.map(mdCell).join(' | ')} |`).join('\n')}\n`);
+fs.writeFileSync('SPOILER-tabella.md', `# ⚠️ SPOILER - NON CONDIVIDERE ⚠️\n\nTutte le 48 porte (tutte minigiochi: Natale + How I Met Your Mother stagioni 1-6) e le parole segrete. Generato da \`content/days.js\` con \`npm run table\`.\n\n| ${head.join(' | ')} |\n|${head.map(() => '---').join('|')}|\n${rows.map((r) => `| ${r.map(mdCell).join(' | ')} |`).join('\n')}\n`);
 console.log(`Scritte ${rows.length} righe in SPOILER-tabella.csv e SPOILER-tabella.md`);

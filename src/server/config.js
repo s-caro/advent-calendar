@@ -24,5 +24,5 @@ export const HINT_THRESHOLDS = [1, 3];
 /** Default minimum plausible play time (seconds) for each minigame. */
 export const MIN_SECONDS = {
   memory: 12, slide: 10, catch: 15, wordsearch: 15, anagram: 6, spot: 10,
-  maze: 6, dots: 6, quiz: 10, simon: 10, jigsaw: 12, finale: 30,
+  maze: 6, dots: 6, quiz: 10, simon: 10, jigsaw: 12, hangman: 8, finale: 30,
 };

@@ -8,6 +8,7 @@ import { T, USER_STYLE, formatDate } from './texts.js';
 import { api, getPreview, setPreview, withPreview } from './api.js';
 import { icon, doorIcon, sceneTree, ICONS } from './art.js';
 import { sound } from './sound.js';
+import { music } from './music.js';
 import { runGame } from './games/runner.js';
 import { renderAdmin } from './admin.js';
 
@@ -35,9 +36,16 @@ function setAccent(user) {
 }
 
 function soundButton() {
-  return `<button class="icon-btn" data-sound aria-pressed="${sound.on}" aria-label="${sound.on ? T.soundOn : T.soundOff}">${sound.on ? '🔊' : '🔇'}</button>`;
+  return `<button class="icon-btn" data-music aria-pressed="${music.on}" aria-label="${music.on ? T.musicOn : T.musicOff}"><span class="note ${music.on ? '' : 'off'}">♫</span></button>` + `<button class="icon-btn" data-sound aria-pressed="${sound.on}" aria-label="${sound.on ? T.soundOn : T.soundOff}">${sound.on ? '🔊' : '🔇'}</button>`;
 }
 function bindSound(root) {
+  root.querySelectorAll('[data-music]').forEach((b) => b.addEventListener('click', () => {
+    const on = music.toggle();
+    b.querySelector('.note').classList.toggle('off', !on);
+    b.setAttribute('aria-pressed', on);
+    b.setAttribute('aria-label', on ? T.musicOn : T.musicOff);
+    toast(on ? T.musicOn : T.musicOff, 1500);
+  }));
   root.querySelectorAll('[data-sound]').forEach((b) => b.addEventListener('click', () => {
     sound.on = !sound.on;
     b.textContent = sound.on ? '🔊' : '🔇';
